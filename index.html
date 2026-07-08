@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIA — Central de Chamados de Acessibilidade & Infraestrutura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div>Plataforma independente de chamados de acessibilidade e infraestrutura</div>
+    <div class="topbar-links">
+      <a href="#sobre">Para empresas</a>
+      <a href="#">Entrar</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="container">
+    <a href="#" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 18 L10 6 L14 14 L20 6" stroke="#F2A007" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>VIA<span class="brand-sub">acessibilidade &amp; infraestrutura</span></span>
+    </a>
+
+    <form class="search-box" role="search" onsubmit="return false;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#4A5568" stroke-width="2"/><path d="M21 21l-4-4" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Buscar empresa, chamado ou protocolo">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#0B2545" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#chamados">Chamados</a>
+      <a href="#ranking">Empresas</a>
+      <a href="#indice">Índice de acessibilidade</a>
+      <a href="#sobre">Sobre a VIA</a>
+      <a href="#abrir" class="btn-cta">Abrir chamado</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">● Chamados públicos e monitorados</span>
+      <h1>Toda empresa tem <em>um caminho</em> a melhorar.</h1>
+      <p class="lead">A VIA conecta empresas a especialistas em acessibilidade e infraestrutura. Qualquer pessoa pode abrir um chamado — e cada resposta fica pública, com prazo e nota.</p>
+      <div class="hero-actions">
+        <a href="#abrir" class="btn-primary">Abrir um chamado</a>
+        <a href="#ranking" class="btn-ghost">Ver ranking de empresas</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">2.847</div>
+        <div class="label">Chamados abertos este ano</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">81<small>%</small></div>
+        <div class="label">Respondidos em até 10 dias</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">312</div>
+        <div class="label">Empresas cadastradas</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">7,4</div>
+        <div class="label">Índice médio de acessibilidade</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chips-section">
+  <div class="container">
+    <div class="chips" id="chips">
+      <button class="chip active" data-filter="todos"><span class="dot" style="background:#1768AC"></span>Todos os chamados</button>
+      <button class="chip" data-filter="fisica"><span class="dot" style="background:#1B8A5A"></span>Acessibilidade física</button>
+      <button class="chip" data-filter="digital"><span class="dot" style="background:#1768AC"></span>Acessibilidade digital</button>
+      <button class="chip" data-filter="transporte"><span class="dot" style="background:#C6403A"></span>Transporte</button>
+      <button class="chip" data-filter="sinalizacao"><span class="dot" style="background:#F2A007"></span>Sinalização e Braille</button>
+      <button class="chip" data-filter="mobiliario"><span class="dot" style="background:#0B2545"></span>Mobiliário urbano</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="container layout">
+
+    <div id="chamados">
+      <div class="section-head">
+        <h2>Chamados recentes</h2>
+        <span class="muted">Atualizado hoje às 09:40</span>
+      </div>
+
+      <div class="chamado-list" id="chamadoList">
+
+        <article class="chamado" data-cat="mobiliario">
+          <div class="chamado-top">
+            <div class="avatar" style="background:#1768AC">MB</div>
+            <div class="chamado-meta">
+              <div class="empresa">Mercado Boa Vista</div>
+              <div class="protocolo">Protocolo #48291-A</div>
+            </div>
+            <span class="status resolvido">Resolvido</span>
+          </div>
+          <h3>Rampa de acesso quebrada na entrada principal</h3>
+          <p>A rampa de acesso da unidade Centro está com o piso rachado há duas semanas, dificultando a entrada de cadeirantes e carrinhos de bebê.</p>
+          <div class="chamado-tags">
+            <span class="tag">Mobiliário urbano</span>
+            <span class="tag">Unidade Centro</span>
+          </div>
+          <div class="chamado-foot">
+            <span>Aberto em 22/06 · Respondido em 27/06</span>
+            <a href="#" class="ver">Ver chamado →</a>
+          </div>
+        </article>
+
+        <article class="chamado" data-cat="digital">
+          <div class="chamado-top">
+            <div class="avatar" style="background:#C6403A">FB</div>
+            <div class="chamado-meta">
+              <div class="empresa">Rede de Farmácias BemEstar</div>
+              <div class="protocolo">Protocolo #48277-A</div>
+            </div>
+            <span class="status andamento">Em andamento</span>
+          </div>
+          <h3>Site sem compatibilidade com leitor de tela</h3>
+          <p>O catálogo de produtos não possui texto alternativo nas imagens e o formulário de login não é navegável via teclado.</p>
+          <div class="chamado-tags">
+            <span class="tag">Acessibilidade digital</span>
+            <span class="tag">WCAG 2.1</span>
+          </div>
+          <div class="chamado-foot">
+            <span>Aberto em 21/06 · Prazo de resposta em 3 dias</span>
+            <a href="#" class="ver">Ver chamado →</a>
+          </div>
+        </article>
+
+        <article class="chamado" data-cat="transporte">
+          <div class="chamado-top">
+            <div class="avatar" style="background:#0B2545">TU</div>
+            <div class="chamado-meta">
+              <div class="empresa">Transporte Urbano — Linha 42</div>
+              <div class="protocolo">Protocolo #48260-B</div>
+            </div>
+            <span class="status nao-respondido">Não respondido</span>
+          </div>
+          <h3>Ônibus sem elevador funcional para cadeirantes</h3>
+          <p>Três dos cinco veículos escalados para a linha 42 estão circulando com a plataforma elevatória inoperante.</p>
+          <div class="chamado-tags">
+            <span class="tag">Transporte</span>
+            <span class="tag">Frota</span>
+          </div>
+          <div class="chamado-foot">
+            <span>Aberto em 19/06 · Sem resposta há 19 dias</span>
+            <a href="#" class="ver">Ver chamado →</a>
+          </div>
+        </article>
+
+        <article class="chamado" data-cat="fisica">
+          <div class="chamado-top">
+            <div class="avatar" style="background:#F2A007">SV</div>
+            <div class="chamado-meta">
+              <div class="empresa">Shopping Vale Verde</div>
+              <div class="protocolo">Protocolo #48251-A</div>
+            </div>
+            <span class="status aguardando">Aguardando empresa</span>
+          </div>
+          <h3>Piso tátil interrompido no corredor do estacionamento</h3>
+          <p>O piso tátil direcional termina abruptamente antes do elevador, deixando pessoas com deficiência visual sem referência.</p>
+          <div class="chamado-tags">
+            <span class="tag">Acessibilidade física</span>
+            <span class="tag">Estacionamento</span>
+          </div>
+          <div class="chamado-foot">
+            <span>Aberto em 17/06 · Aguardando retorno da empresa</span>
+            <a href="#" class="ver">Ver chamado →</a>
+          </div>
+        </article>
+
+        <article class="chamado" data-cat="sinalizacao">
+          <div class="chamado-top">
+            <div class="avatar" style="background:#1B8A5A">EI</div>
+            <div class="chamado-meta">
+              <div class="empresa">Edifício Comercial Ipê</div>
+              <div class="protocolo">Protocolo #48239-A</div>
+            </div>
+            <span class="status resolvido">Resolvido</span>
+          </div>
+          <h3>Falta de sinalização em Braille nos elevadores</h3>
+          <p>Os botões do elevador social não possuem numeração em Braille nem áudio indicativo de andar.</p>
+          <div class="chamado-tags">
+            <span class="tag">Sinalização e Braille</span>
+            <span class="tag">Elevadores</span>
+          </div>
+          <div class="chamado-foot">
+            <span>Aberto em 14/06 · Respondido em 20/06</span>
+            <a href="#" class="ver">Ver chamado →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="load-more">Carregar mais chamados</button>
+    </div>
+
+    <aside>
+      <div class="side-card cta-card" id="abrir">
+        <h3>Sua empresa recebeu um chamado?</h3>
+        <p class="muted">Responda em até 10 dias úteis e melhore seu índice de acessibilidade publicamente.</p>
+        <a href="#" class="btn-primary">Acessar painel da empresa</a>
+      </div>
+
+      <div class="side-card" id="ranking">
+        <h3>Ranking de acessibilidade</h3>
+        <p class="muted">Nota calculada com base nos 5 critérios do índice VIA</p>
+
+        <div class="rank-row">
+          <span class="rank-num">1</span>
+          <div class="rank-info">
+            <div class="name">Mercado Boa Vista</div>
+            <div class="selo referencia">Referência em acessibilidade</div>
+          </div>
+          <div class="gauge-mini"><span style="width:94%; background:#1B8A5A"></span></div>
+          <span class="score">9,4</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-num">2</span>
+          <div class="rank-info">
+            <div class="name">Edifício Comercial Ipê</div>
+            <div class="selo evolucao">Em evolução</div>
+          </div>
+          <div class="gauge-mini"><span style="width:61%; background:#F2A007"></span></div>
+          <span class="score">6,1</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-num">3</span>
+          <div class="rank-info">
+            <div class="name">Shopping Vale Verde</div>
+            <div class="selo evolucao">Em evolução</div>
+          </div>
+          <div class="gauge-mini"><span style="width:57%; background:#F2A007"></span></div>
+          <span class="score">5,7</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-num">4</span>
+          <div class="rank-info">
+            <div class="name">Transporte Urbano — Linha 42</div>
+            <div class="selo atencao">Atenção necessária</div>
+          </div>
+          <div class="gauge-mini"><span style="width:38%; background:#C6403A"></span></div>
+          <span class="score">3,8</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<section class="index-section" id="indice">
+  <div class="container index-grid">
+    <div>
+      <h2>Como funciona o Índice VIA de Acessibilidade</h2>
+      <p>Cada empresa recebe uma nota de 0 a 10, recalculada a cada chamado respondido. A nota cruza cinco critérios avaliados por especialistas em acessibilidade e infraestrutura.</p>
+      <ul class="criteria-list">
+        <li><span class="n">1</span> Acesso físico (rampas, pisos táteis, elevadores)</li>
+        <li><span class="n">2</span> Acessibilidade digital (sites, apps, WCAG)</li>
+        <li><span class="n">3</span> Sinalização e comunicação (Braille, Libras, áudio)</li>
+        <li><span class="n">4</span> Infraestrutura de atendimento (mobiliário, transporte)</li>
+        <li><span class="n">5</span> Tempo e qualidade de resposta aos chamados</li>
+      </ul>
+    </div>
+
+    <div class="gauge-showcase">
+      <div class="empresa-nome">Mercado Boa Vista</div>
+      <div class="muted" style="font-size:0.85rem;color:var(--ink-soft)">Última avaliação: 27/06</div>
+      <div class="gauge-big">
+        <div class="fill" style="width:100%"></div>
+        <div class="marker" style="left:94%"></div>
+      </div>
+      <div class="gauge-labels">
+        <span>Atenção necessária</span>
+        <span>Em evolução</span>
+        <span>Referência</span>
+      </div>
+      <div class="gauge-score-row">
+        <span class="big-num">9,4</span>
+        <span class="selo-badge">Referência em acessibilidade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="sobre">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4 class="brand" style="color:#fff">VIA</h4>
+        <p style="max-width:280px; color:#B9CCE5;">Plataforma independente que conecta empresas a especialistas em acessibilidade e infraestrutura, com chamados públicos e acompanhamento de nota.</p>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#chamados">Chamados</a></li>
+          <li><a href="#ranking">Ranking de empresas</a></li>
+          <li><a href="#indice">Índice de acessibilidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Para empresas</h4>
+        <ul>
+          <li><a href="#">Cadastrar empresa</a></li>
+          <li><a href="#">Painel de respostas</a></li>
+          <li><a href="#">Como funciona a nota</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sobre</h4>
+        <ul>
+          <li><a href="#">Metodologia</a></li>
+          <li><a href="#">Contato</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VIA — Central de Chamados de Acessibilidade &amp; Infraestrutura.</span>
+      <span>Projeto acadêmico · Todas as empresas e chamados são fictícios.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.chamado');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (filter === 'todos' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const term = searchInput.value.trim().toLowerCase();
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(term) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
