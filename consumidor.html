@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIA — Espaço do consumidor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="consumer-page">
+  <div class="topbar">
+    <div class="container">
+      <div>Área exclusiva para consumidores frequentes das empresas cadastradas na VIA</div>
+      <div class="topbar-links">
+        <a href="index.html">Voltar ao portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site consumer-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18 L10 6 L14 14 L20 6" stroke="#F2A007" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>VIA<span class="brand-sub">espaço do consumidor</span></span>
+      </a>
+
+      <nav class="main-nav" id="consumerNav">
+        <a href="#forum">Fórum</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#reclames">ReclameAQUI</a>
+        <a href="index.html" class="btn-cta">Voltar ao site</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="consumer-hero">
+    <div class="container consumer-hero-grid">
+      <div>
+        <span class="eyebrow">● Comunidade ativa de consumidores</span>
+        <h1>Seu feedback ajuda a transformar a experiência das empresas.</h1>
+        <p class="lead">Aqui você acompanha empresas com melhor acessibilidade, participa de um fórum para trocar sugestões e vê relatos mais próximos da realidade do atendimento.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="btnAcessar">Entrar na comunidade</button>
+          <a href="#forum" class="btn-ghost">Contribuir agora</a>
+        </div>
+      </div>
+
+      <div class="consumer-summary-card">
+        <div class="summary-pill">Hoje em destaque</div>
+        <div class="summary-stat">
+          <strong>312</strong>
+          <span>consumidores ativos</span>
+        </div>
+        <div class="summary-stat">
+          <strong>87</strong>
+          <span>sugestões compartilhadas</span>
+        </div>
+        <div class="summary-stat">
+          <strong>6,8</strong>
+          <span>média de satisfação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="consumer-main">
+    <div class="container consumer-grid">
+      <section class="consumer-column" id="forum">
+        <div class="section-head">
+          <h2>Fórum da comunidade</h2>
+          <span class="muted">Sugestões e feedbacks públicos</span>
+        </div>
+
+        <div class="consumer-card forum-card">
+          <form id="forumForm" class="forum-form">
+            <label for="forumText">Compartilhe uma sugestão ou feedback</label>
+            <textarea id="forumText" placeholder="Ex.: A fila de atendimento poderia ter mais espaço para cadeirantes e carrinhos." required></textarea>
+            <div class="forum-form-actions">
+              <select id="forumType">
+                <option value="sugestao">Sugestão</option>
+                <option value="feedback">Feedback</option>
+              </select>
+              <button type="submit" class="btn-primary">Publicar</button>
+            </div>
+          </form>
+
+          <div class="forum-list" id="forumList">
+            <article class="forum-post">
+              <div class="forum-post-head">
+                <div>
+                  <strong>Ana Souza</strong>
+                  <span class="forum-tag">Sugestão</span>
+                </div>
+                <span class="forum-time">Há 20 min</span>
+              </div>
+              <p>Gostaria que o atendimento da loja central tivesse uma área mais acolhedora para pessoas com deficiência e idosos.</p>
+            </article>
+
+            <article class="forum-post">
+              <div class="forum-post-head">
+                <div>
+                  <strong>Marcos B.</strong>
+                  <span class="forum-tag feedback">Feedback</span>
+                </div>
+                <span class="forum-time">Há 1h</span>
+              </div>
+              <p>As rampas estão melhores, mas ainda falta mais sinalização tátil na entrada do prédio.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="consumer-column" id="ranking">
+        <div class="section-head">
+          <h2>Ranking de acessibilidade</h2>
+          <span class="muted">Empresas que mais investem no dia a dia</span>
+        </div>
+
+        <div class="consumer-card ranking-card">
+          <div class="ranking-item">
+            <div class="ranking-top">
+              <div>
+                <strong>Mercado Boa Vista</strong>
+                <span class="selo referencia">Referência</span>
+              </div>
+              <span class="score-pill">9,4</span>
+            </div>
+            <div class="progress-bar"><span style="width:94%"></span></div>
+          </div>
+
+          <div class="ranking-item">
+            <div class="ranking-top">
+              <div>
+                <strong>Padaria Vila Nova</strong>
+                <span class="selo evolucao">Em evolução</span>
+              </div>
+              <span class="score-pill">8,7</span>
+            </div>
+            <div class="progress-bar"><span style="width:87%"></span></div>
+          </div>
+
+          <div class="ranking-item">
+            <div class="ranking-top">
+              <div>
+                <strong>Centro Cultural Norte</strong>
+                <span class="selo evolucao">Em evolução</span>
+              </div>
+              <span class="score-pill">7,9</span>
+            </div>
+            <div class="progress-bar"><span style="width:79%"></span></div>
+          </div>
+
+          <div class="ranking-item">
+            <div class="ranking-top">
+              <div>
+                <strong>Loja Estrela</strong>
+                <span class="selo atencao">Atenção</span>
+              </div>
+              <span class="score-pill">6,2</span>
+            </div>
+            <div class="progress-bar"><span style="width:62%"></span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="container consumer-section" id="reclames">
+      <div class="section-head">
+        <h2>ReclameAQUI da realidade das empresas</h2>
+        <span class="muted">Relatos recentes de quem frequenta os locais</span>
+      </div>
+
+      <div class="reclame-grid">
+        <article class="consumer-card reclame-card">
+          <div class="reclame-top">
+            <span class="reclame-tag">Pendente</span>
+            <span class="reclame-date">Há 2 dias</span>
+          </div>
+          <h3>Elevador com botão mal posicionado</h3>
+          <p>O elevador da unidade sul está com o botão tão alto que dificulta o uso por pessoas de baixa estatura e cadeirantes.</p>
+          <strong>Padaria Vila Nova</strong>
+        </article>
+
+        <article class="consumer-card reclame-card">
+          <div class="reclame-top">
+            <span class="reclame-tag warning">Em análise</span>
+            <span class="reclame-date">Há 4 dias</span>
+          </div>
+          <h3>Falta de apoio para acessibilidade física</h3>
+          <p>A entrada ainda não oferece uma estrutura adequada para quem precisa de apoio na transição entre o térreo e a calçada.</p>
+          <strong>Centro Cultural Norte</strong>
+        </article>
+
+        <article class="consumer-card reclame-card">
+          <div class="reclame-top">
+            <span class="reclame-tag">Respondido</span>
+            <span class="reclame-date">Há 1 semana</span>
+          </div>
+          <h3>Sinalização tátil incompleta</h3>
+          <p>As setas táteis não acompanham o caminho de entrada até o caixa, gerando insegurança para quem depende da orientação física.</p>
+          <strong>Loja Estrela</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="consumer-footer">
+    <div class="container consumer-footer-grid">
+      <div>
+        <h4>VIA para consumidores</h4>
+        <p>Uma comunidade aberta para ouvir, sugerir e cobrar acessibilidade com base em experiências reais.</p>
+      </div>
+      <div>
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#forum">Fórum</a></li>
+          <li><a href="#ranking">Ranking</a></li>
+          <li><a href="#reclames">ReclameAQUI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sobre</h4>
+        <ul>
+          <li><a href="index.html">Voltar para o portal</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="access-gate" id="accessGate" aria-hidden="true">
+    <div class="access-card" role="dialog" aria-labelledby="accessTitle">
+      <span class="eyebrow">Acesso exclusivo</span>
+      <h2 id="accessTitle">Esta área é reservada para consumidores frequentes das empresas cadastradas na VIA</h2>
+      <p>Ao entrar, você poderá participar do fórum, ver o ranking de acessibilidade e acompanhar relatos de realidade das empresas.</p>
+      <button class="btn-primary" id="confirmAccess">Confirmar acesso</button>
+    </div>
+  </div>
+
+  <script src="consumidor.js"></script>
+</body>
+</html>
