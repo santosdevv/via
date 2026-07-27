@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIA — Painel Administrativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos para controle de visibilidade das views */
+    .admin-view {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .admin-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .metric-progress-bar {
+      height: 10px;
+      background: var(--gray-line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .metric-progress-bar .fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- SEGURANÇA: VERIFICAÇÃO DE SESSÃO -->
+  <script>
+    if (sessionStorage.getItem('via_admin_logged') !== 'true') {
+      alert('Acesso negado! Faça login como administrador.');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18 L10 6 L14 14 L20 6" stroke="#F2A007" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">VIA <strong>ADM</strong></span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a href="#" class="nav-item active" data-target="view-visao-geral">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Visão Geral
+        </a>
+        <a href="#" class="nav-item" data-target="view-moderacao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Moderação <span class="badge-count" id="countModeracao">8</span>
+        </a>
+        <a href="#" class="nav-item" data-target="view-empresas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Empresas
+        </a>
+        <a href="#" class="nav-item" data-target="view-metricas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Métricas &amp; Relatórios
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btnAdminLogout" class="btn-logout-sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair da Conta
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="admin-main">
+      
+      <!-- TOPBAR ADMIN -->
+      <header class="admin-topbar">
+        <div>
+          <h1 id="viewTitle" style="margin: 0; font-size: 1.5rem; color: var(--navy);">Painel de Controle e Moderação</h1>
+          <p id="viewSubtitle" style="margin: 2px 0 0; color: var(--ink-soft); font-size: 0.9rem;">Gerencie chamados, cobranças de prazo e índices das empresas.</p>
+        </div>
+        <div class="admin-user-info">
+          <span class="user-avatar">AD</span>
+          <div>
+            <strong id="nomeUsuarioAdmin">Administrador</strong>
+            <span class="role">Moderação Geral</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ======================================================== -->
+      <!-- TELA 1: VISÃO GERAL -->
+      <!-- ======================================================== -->
+      <section id="view-visao-geral" class="admin-view active">
+        <section class="admin-stats-grid">
+          <div class="adm-card border-red">
+            <div class="card-head">
+              <span>Chamados Críticos</span>
+              <span class="badge-tag red">Atrasados</span>
+            </div>
+            <div class="num text-red">14</div>
+            <small>Prazo de 10 dias estourado</small>
+          </div>
+
+          <div class="adm-card border-amber">
+            <div class="card-head">
+              <span>Fila de Moderação</span>
+              <span class="badge-tag amber">Pendentes</span>
+            </div>
+            <div class="num text-amber">8</div>
+            <small>Aguardando aprovação inicial</small>
+          </div>
+
+          <div class="adm-card border-blue">
+            <div class="card-head">
+              <span>Notificações Enviadas</span>
+              <span class="badge-tag blue">Semana</span>
+            </div>
+            <div class="num text-navy">42</div>
+            <small>Cobranças formais disparadas</small>
+          </div>
+
+          <div class="adm-card border-green">
+            <div class="card-head">
+              <span>Taxa de Resolução</span>
+              <span class="badge-tag green">+3.2%</span>
+            </div>
+            <div class="num text-green">87.4%</div>
+            <small>Média geral da plataforma</small>
+          </div>
+        </section>
+
+        <section class="adm-table-section">
+          <div class="table-header-tools">
+            <h3>Chamados Recentes da Plataforma</h3>
+            <a href="index.html" class="btn-ghost-dark" style="color:var(--navy); border: 1px solid var(--gray-line); padding: 6px 12px; border-radius:6px; text-decoration:none; font-weight: bold; font-size: 0.85rem;">Ver Site Público ↗</a>
+          </div>
+          <div class="table-wrapper">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Protocolo</th>
+                  <th>Empresa</th>
+                  <th>Problema / Categoria</th>
+                  <th>Status</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#48291-A</strong></td>
+                  <td>Mercado Boa Vista</td>
+                  <td>Rampa de acesso quebrada <br><small class="text-muted">Mobiliário urbano</small></td>
+                  <td><span class="status resolvido">Resolvido</span></td>
+                  <td>22/06/2026</td>
+                </tr>
+                <tr>
+                  <td><strong>#48277-A</strong></td>
+                  <td>Rede de Farmácias BemEstar</td>
+                  <td>Site sem leitor de tela <br><small class="text-muted">Acessibilidade Digital</small></td>
+                  <td><span class="status andamento">Em andamento</span></td>
+                  <td>21/06/2026</td>
+                </tr>
+                <tr>
+                  <td><strong>#48260-B</strong></td>
+                  <td>Transporte Urbano — Linha 42</td>
+                  <td>Ônibus sem elevador funcional <br><small class="text-muted">Transporte</small></td>
+                  <td><span class="status nao-respondido">Não respondido</span></td>
+                  <td>19/06/2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TELA 2: MODERAÇÃO DE CHAMADOS -->
+      <!-- ======================================================== -->
+      <section id="view-moderacao" class="admin-view">
+        <section class="adm-table-section">
+          <div class="table-header-tools">
+            <h3>Fila de Apuração e Moderação</h3>
+            <div class="table-actions">
+              <input type="text" id="filtroModeracao" placeholder="Buscar na moderação..." class="adm-search-input">
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="adm-table" id="tabelaModeracao">
+              <thead>
+                <tr>
+                  <th>Protocolo</th>
+                  <th>Empresa</th>
+                  <th>Problema e Categoria</th>
+                  <th>Status Atual</th>
+                  <th>Data</th>
+                  <th>Ações de Moderação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#48291-A</strong></td>
+                  <td>Mercado Boa Vista</td>
+                  <td>Rampa de acesso quebrada <br><small class="text-muted">Mobiliário urbano</small></td>
+                  <td><span class="status resolvido">Resolvido</span></td>
+                  <td>22/06/2026</td>
+                  <td class="actions-cell">
+                    <button class="btn-adm-action notif" onclick="notificarEmpresa('#48291-A')">Notificar</button>
+                    <button class="btn-adm-action del" onclick="excluirLinha(this)">Excluir</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#48277-A</strong></td>
+                  <td>Rede de Farmácias BemEstar</td>
+                  <td>Site sem leitor de tela <br><small class="text-muted">Acessibilidade Digital</small></td>
+                  <td><span class="status andamento">Em andamento</span></td>
+                  <td>21/06/2026</td>
+                  <td class="actions-cell">
+                    <button class="btn-adm-action notif" onclick="notificarEmpresa('#48277-A')">Notificar</button>
+                    <button class="btn-adm-action del" onclick="excluirLinha(this)">Excluir</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#48260-B</strong></td>
+                  <td>Transporte Urbano — Linha 42</td>
+                  <td>Ônibus sem elevador funcional <br><small class="text-muted">Transporte</small></td>
+                  <td><span class="status nao-respondido">Não respondido</span></td>
+                  <td>19/06/2026</td>
+                  <td class="actions-cell">
+                    <button class="btn-adm-action notif" onclick="notificarEmpresa('#48260-B')">Cobrar Resposta</button>
+                    <button class="btn-adm-action del" onclick="excluirLinha(this)">Excluir</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#48310-C</strong></td>
+                  <td>Shopping Vale Verde</td>
+                  <td>Piso tátil descolado na entrada B <br><small class="text-muted">Sinalização e Braille</small></td>
+                  <td><span class="status aguardando">Pendente Aprovação</span></td>
+                  <td>Hoje</td>
+                  <td class="actions-cell">
+                    <button class="btn-adm-action notif" style="background:var(--green-bg); color:var(--green);" onclick="aprovarChamado(this)">Aprovar</button>
+                    <button class="btn-adm-action del" onclick="excluirLinha(this)">Rejeitar</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#48312-D</strong></td>
+                  <td>Edifício Comercial Ipê</td>
+                  <td>Sinalização em Braille ausente nos elevadores <br><small class="text-muted">Sinalização e Braille</small></td>
+                  <td><span class="status aguardando">Pendente Aprovação</span></td>
+                  <td>Hoje</td>
+                  <td class="actions-cell">
+                    <button class="btn-adm-action notif" style="background:var(--green-bg); color:var(--green);" onclick="aprovarChamado(this)">Aprovar</button>
+                    <button class="btn-adm-action del" onclick="excluirLinha(this)">Rejeitar</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TELA 3: GESTÃO DE EMPRESAS E RANKING -->
+      <!-- ======================================================== -->
+      <section id="view-empresas" class="admin-view">
+        <section class="adm-table-section">
+          <div class="table-header-tools">
+            <h3>Empresas Cadastradas e Índice VIA</h3>
+            <div class="table-actions">
+              <input type="text" id="filtroEmpresas" placeholder="Buscar empresa..." class="adm-search-input">
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="adm-table" id="tabelaEmpresas">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Selo Atual</th>
+                  <th>Nota VIA</th>
+                  <th>Status de Atendimento</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mercado Boa Vista</strong><br><small class="text-muted">312 atendimentos</small></td>
+                  <td><span class="selo referencia">Referência em acessibilidade</span></td>
+                  <td><strong style="color:var(--green); font-size:1.1rem;">9,4</strong> / 10</td>
+                  <td><span class="status resolvido">Excelente</span></td>
+                  <td>
+                    <button class="btn-adm-action notif" onclick="recalcularNota('Mercado Boa Vista')">Recalcular Nota</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Edifício Comercial Ipê</strong><br><small class="text-muted">48 atendimentos</small></td>
+                  <td><span class="selo evolucao">Em evolução</span></td>
+                  <td><strong style="color:var(--amber-dark); font-size:1.1rem;">6,1</strong> / 10</td>
+                  <td><span class="status andamento">Regular</span></td>
+                  <td>
+                    <button class="btn-adm-action notif" onclick="recalcularNota('Edifício Comercial Ipê')">Recalcular Nota</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Shopping Vale Verde</strong><br><small class="text-muted">89 atendimentos</small></td>
+                  <td><span class="selo evolucao">Em evolução</span></td>
+                  <td><strong style="color:var(--amber-dark); font-size:1.1rem;">5,7</strong> / 10</td>
+                  <td><span class="status andamento">Regular</span></td>
+                  <td>
+                    <button class="btn-adm-action notif" onclick="recalcularNota('Shopping Vale Verde')">Recalcular Nota</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Transporte Urbano — Linha 42</strong><br><small class="text-muted">215 atendimentos</small></td>
+                  <td><span class="selo atencao">Atenção necessária</span></td>
+                  <td><strong style="color:var(--red); font-size:1.1rem;">3,8</strong> / 10</td>
+                  <td><span class="status nao-respondido">Crítico</span></td>
+                  <td>
+                    <button class="btn-adm-action notif" onclick="recalcularNota('Transporte Urbano — Linha 42')">Recalcular Nota</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Rede de Farmácias BemEstar</strong><br><small class="text-muted">64 atendimentos</small></td>
+                  <td><span class="selo evolucao">Em evolução</span></td>
+                  <td><strong style="color:var(--amber-dark); font-size:1.1rem;">7,2</strong> / 10</td>
+                  <td><span class="status andamento">Em Acompanhamento</span></td>
+                  <td>
+                    <button class="btn-adm-action notif" onclick="recalcularNota('Rede de Farmácias BemEstar')">Recalcular Nota</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TELA 4: MÉTRICAS & RELATÓRIOS -->
+      <!-- ======================================================== -->
+      <section id="view-metricas" class="admin-view">
+        <section class="admin-stats-grid">
+          <div class="adm-card border-blue">
+            <div class="card-head"><span>Total de Chamados</span></div>
+            <div class="num text-navy">2.847</div>
+            <small>Registrados este ano</small>
+          </div>
+          <div class="adm-card border-green">
+            <div class="card-head"><span>Tempo Médio de Resposta</span></div>
+            <div class="num text-green">81%</div>
+            <small>Atendidos em até 10 dias</small>
+          </div>
+          <div class="adm-card border-amber">
+            <div class="card-head"><span>Empresas Cadastradas</span></div>
+            <div class="num text-amber">312</div>
+            <small>Monitoradas publicamente</small>
+          </div>
+          <div class="adm-card border-blue">
+            <div class="card-head"><span>Média Geral do Índice</span></div>
+            <div class="num text-navy">7,4</div>
+            <small>Nota de acessibilidade nacional</small>
+          </div>
+        </section>
+
+        <div class="grid-2col">
+          <section class="adm-table-section">
+            <h3>Distribuição por Categoria</h3>
+            <p class="text-muted" style="font-size:0.85rem; margin-bottom:16px;">Volume total de chamados abertos por área de infraestrutura.</p>
+            
+            <div style="margin-bottom: 14px;">
+              <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.88rem;">
+                <span>Acessibilidade Física</span>
+                <span>35%</span>
+              </div>
+              <div class="metric-progress-bar"><div class="fill" style="width:35%; background:var(--green);"></div></div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.88rem;">
+                <span>Acessibilidade Digital</span>
+                <span>28%</span>
+              </div>
+              <div class="metric-progress-bar"><div class="fill" style="width:28%; background:var(--blue);"></div></div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.88rem;">
+                <span>Transporte Público</span>
+                <span>20%</span>
+              </div>
+              <div class="metric-progress-bar"><div class="fill" style="width:20%; background:var(--red);"></div></div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.88rem;">
+                <span>Sinalização e Braille</span>
+                <span>10%</span>
+              </div>
+              <div class="metric-progress-bar"><div class="fill" style="width:10%; background:var(--amber);"></div></div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.88rem;">
+                <span>Mobiliário Urbano</span>
+                <span>7%</span>
+              </div>
+              <div class="metric-progress-bar"><div class="fill" style="width:7%; background:var(--navy);"></div></div>
+            </div>
+          </section>
+
+          <section class="adm-table-section">
+            <h3>Exportação de Relatórios</h3>
+            <p class="text-muted" style="font-size:0.85rem; margin-bottom:20px;">Gere relatórios consolidados para auditoria ou fiscalização.</p>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" style="border:none; text-align:left; padding:12px 16px;" onclick="baixarRelatorio('Relatório Completo de Chamados 2026')">
+                📄 Baixar Relatório Geral (PDF)
+              </button>
+              <button class="btn-ghost-dark" style="border:1px solid var(--gray-line); text-align:left; padding:12px 16px; border-radius:8px; font-weight:bold;" onclick="baixarRelatorio('Desempenho por Empresa - CSV')">
+                📊 Exportar Desempenho por Empresa (CSV)
+              </button>
+              <button class="btn-ghost-dark" style="border:1px solid var(--gray-line); text-align:left; padding:12px 16px; border-radius:8px; font-weight:bold;" onclick="baixarRelatorio('Mapa de Infracoes e Prazos Estourados')">
+                ⚠️ Exportar Chamados Críticos Atrasados (PDF)
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  
+  <!-- SCRIPT DE INTERAÇÃO DO PAINEL -->
+  <script>
+    // 1. Atualização do Nome do Admin Logado
+    const usuarioLogado = sessionStorage.getItem('via_admin_user') || 'Administrador';
+    document.getElementById('nomeUsuarioAdmin').textContent = usuarioLogado;
+
+    // 2. Logout
+    document.getElementById('btnAdminLogout').addEventListener('click', () => {
+      sessionStorage.removeItem('via_admin_logged');
+      sessionStorage.removeItem('via_admin_user');
+      window.location.href = 'index.html';
+    });
+
+    // 3. NAVEGAÇÃO DA SIDEBAR (TROCA DE VIEWS)
+    const navItems = document.querySelectorAll('#sidebarNav .nav-item');
+    const views = document.querySelectorAll('.admin-view');
+    const viewTitle = document.getElementById('viewTitle');
+    const viewSubtitle = document.getElementById('viewSubtitle');
+
+    const titulosPaginas = {
+      'view-visao-geral': {
+        title: 'Painel de Controle e Moderação',
+        subtitle: 'Gerencie chamados, cobranças de prazo e índices das empresas.'
+      },
+      'view-moderacao': {
+        title: 'Central de Moderação',
+        subtitle: 'Aprove novos chamados, responda réplicas e notifique empresas inadimplentes.'
+      },
+      'view-empresas': {
+        title: 'Gestão de Empresas e Ranking',
+        subtitle: 'Acompanhe as notas públicas, selos de qualidade e volume de atendimento.'
+      },
+      'view-metricas': {
+        title: 'Métricas & Relatórios',
+        subtitle: 'Estatísticas agregadas de acessibilidade e relatórios exportáveis.'
+      }
+    };
+
+    navItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = item.getAttribute('data-target');
+
+        // Atualizar menu ativo
+        navItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // Alternar visualização da view
+        views.forEach(v => v.classList.remove('active'));
+        const activeView = document.getElementById(targetId);
+        if (activeView) activeView.classList.add('active');
+
+        // Atualizar textos do Topbar
+        if (titulosPaginas[targetId]) {
+          viewTitle.textContent = titulosPaginas[targetId].title;
+          viewSubtitle.textContent = titulosPaginas[targetId].subtitle;
+        }
+      });
+    });
+
+    // 4. FUNÇÕES DE AÇÃO DA MODERAÇÃO
+    function notificarEmpresa(protocolo) {
+      alert(`Notificação formal enviada com sucesso para o protocolo ${protocolo}!`);
+    }
+
+    function excluirLinha(btn) {
+      if (confirm('Tem certeza que deseja excluir/rejeitar este registro?')) {
+        const tr = btn.closest('tr');
+        tr.style.opacity = '0';
+        setTimeout(() => tr.remove(), 250);
+      }
+    }
+
+    function aprovarChamado(btn) {
+      const tr = btn.closest('tr');
+      const statusSpan = tr.querySelector('.status');
+      statusSpan.className = 'status andamento';
+      statusSpan.textContent = 'Em andamento';
+      btn.parentElement.innerHTML = `
+        <button class="btn-adm-action notif" onclick="notificarEmpresa('${tr.cells[0].textContent.trim()}')">Notificar</button>
+        <button class="btn-adm-action del" onclick="excluirLinha(this)">Excluir</button>
+      `;
+      alert('Chamado aprovado com sucesso! Agora está visível para a empresa.');
+    }
+
+    function recalcularNota(empresa) {
+      alert(`O Índice VIA de "${empresa}" foi recalculado com sucesso com base nas últimas respostas!`);
+    }
+
+    function baixarRelatorio(nome) {
+      alert(`Download iniciado: ${nome}.pdf`);
+    }
+
+    // 5. FILTROS DE BUSCA NAS TABELAS
+    function ativarFiltroTabela(inputId, tabelaId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      
+      input.addEventListener('input', function(e) {
+        const termo = e.target.value.toLowerCase();
+        const linhas = document.querySelectorAll(`#${tabelaId} tbody tr`);
+        linhas.forEach(linha => {
+          const texto = linha.textContent.toLowerCase();
+          linha.style.display = texto.includes(termo) ? '' : 'none';
+        });
+      });
+    }
+
+    ativarFiltroTabela('filtroModeracao', 'tabelaModeracao');
+    ativarFiltroTabela('filtroEmpresas', 'tabelaEmpresas');
+  </script>
+</body>
+</html>
